@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://superai.fan/schemas/superai-plugin.schema.json",
+  "title": "SuperAI Plugin Manifest v1",
+  "description": "Strict JSON Schema (Draft 2020-12) for a single SuperAI plugin entry (superai-plugin.json) and the official community registry index.",
+  "type": "object",
+  "required": [
+    "id",
+    "slug",
+    "name_en",
+    "name_zh",
+    "version",
+    "category",
+    "execution_mode",
+    "compat",
+    "license",
+    "intent_tags",
+    "summary_en",
+    "summary_zh",
+    "homepage",
+    "zero_trust_verified"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique SuperAI plugin identifier.",
+      "pattern": "^superai-([0-9]{2}|[a-z][a-z0-9-]{1,30})$",
+      "minLength": 9,
+      "maxLength": 40
+    },
+    "slug": {
+      "type": "string",
+      "description": "Unique URL-safe kebab-case plugin slug.",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "minLength": 2,
+      "maxLength": 64
+    },
+    "name_en": {
+      "type": "string",
+      "description": "Concise English plugin display name.",
+      "minLength": 2,
+      "maxLength": 80
+    },
+    "name_zh": {
+      "type": "string",
+      "description": "Concise Chinese plugin display name.",
+      "minLength": 2,
+      "maxLength": 80
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic Version (SemVer 2.0.0).",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "category": {
+      "type": "string",
+      "description": "Primary plugin marketplace category.",
+      "enum": [
+        "video-media",
+        "ecommerce-growth",
+        "writing-office",
+        "study-exams",
+        "audio-3d",
+        "developer-rpa"
+      ]
+    },
+    "execution_mode": {
+      "type": "string",
+      "description": "How the SuperAI runtime dispatches this plugin.",
+      "enum": [
+        "cloud_mcp",
+        "local_bridge",
+        "hybrid",
+        "skill_md"
+      ]
+    },
+    "compat": {
+      "type": "array",
+      "description": "Supported ecosystem protocols and runtimes.",
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "contains": {
+        "const": "superai"
+      },
+      "items": {
+        "type": "string",
+        "enum": [
+          "superai",
+          "mcp",
+          "skill_md",
+          "dsh"
+        ]
+      }
+    },
+    "license": {
+      "type": "string",
+      "description": "Strictly permissive SPDX license identifier.",
+      "enum": [
+        "MIT",
+        "Apache-2.0",
+        "BSD-3-Clause",
+        "BSD-2-Clause",
+        "ISC",
+        "Unlicense"
+      ]
+    },
+    "intent_tags": {
+      "type": "array",
+      "description": "Bilingual scene keywords used by dynamic cloud tool routing.",
+      "minItems": 2,
+      "maxItems": 15,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      }
+    },
+    "summary_en": {
+      "type": "string",
+      "description": "Clear English summary of plugin capabilities.",
+      "minLength": 12,
+      "maxLength": 280
+    },
+    "summary_zh": {
+      "type": "string",
+      "description": "Clear Chinese summary of plugin capabilities.",
+      "minLength": 8,
+      "maxLength": 200
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri",
+      "description": "Public HTTPS homepage or documentation URL.",
+      "pattern": "^https://[A-Za-z0-9.-]+(?:/[^\\s]*)?$"
+    },
+    "zero_trust_verified": {
+      "type": "boolean",
+      "description": "Indicates the plugin passed SuperAI Zero-Trust CI security and compliance checks."
+    }
+  },
+  "$defs": {
+    "registryIndex": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "registry_name",
+        "homepage",
+        "updated_at",
+        "plugins"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "1.0"
+        },
+        "registry_name": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100
+        },
+        "homepage": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[A-Za-z0-9.-]+(?:/[^\\s]*)?$"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "plugins": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#"
+          }
+        }
+      }
+    }
+  }
+}
