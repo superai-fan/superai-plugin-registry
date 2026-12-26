@@ -1,0 +1,97 @@
+name: Submit a SuperAI Plugin / 提交开源插件
+description: Propose a new open-source plugin for inclusion in the SuperAI Plugin Registry.
+title: "[Plugin]: "
+labels: ["plugin-submission", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for proposing a plugin to the **SuperAI Open-Source Community**!
+        Before submitting, ensure your plugin uses a permissive license (`MIT`, `Apache-2.0`, `BSD-3-Clause`, `BSD-2-Clause`, `ISC`, or `Unlicense`) and contains zero hardcoded secrets or private endpoints.
+
+  - type: input
+    id: plugin_slug
+    attributes:
+      label: Plugin Slug (kebab-case)
+      description: Lowercase URL-safe identifier (e.g., `smart-subtitle-sync`).
+      placeholder: my-awesome-plugin
+    validations:
+      required: true
+
+  - type: input
+    id: bilingual_name
+    attributes:
+      label: Bilingual Name (English / 中文)
+      placeholder: SuperAI Subtitle Sync / SuperAI 字幕同步助手
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Primary Category / 插件分类
+      options:
+        - video-media
+        - ecommerce-growth
+        - writing-office
+        - study-exams
+        - audio-3d
+        - developer-rpa
+    validations:
+      required: true
+
+  - type: dropdown
+    id: execution_mode
+    attributes:
+      label: Execution Mode / 运行模式
+      options:
+        - cloud_mcp
+        - local_bridge
+        - hybrid
+        - skill_md
+    validations:
+      required: true
+
+  - type: dropdown
+    id: license
+    attributes:
+      label: Permissive Open-Source License / 开源协议
+      options:
+        - MIT
+        - Apache-2.0
+        - BSD-3-Clause
+        - BSD-2-Clause
+        - ISC
+        - Unlicense
+    validations:
+      required: true
+
+  - type: input
+    id: homepage
+    attributes:
+      label: Public Repository or Homepage URL (HTTPS)
+      placeholder: https://github.com/your-org/your-plugin
+    validations:
+      required: true
+
+  - type: textarea
+    id: intent_tags
+    attributes:
+      label: Intent Tags & Summary / 意图标签与简介
+      description: Provide bilingual `intent_tags` and short English + Chinese summaries for dynamic tool routing.
+      placeholder: |
+        Tags: video, subtitle, 字幕, 剪辑
+        EN: ...
+        ZH: ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: compliance
+    attributes:
+      label: Zero-Trust Security Attestation / 零信任安全确认
+      options:
+        - label: I confirm this plugin uses an approved permissive license and is safe for open-source distribution.
+          required: true
+        - label: I confirm no secrets, API keys, private IPs, or local machine paths are included.
+          required: true
