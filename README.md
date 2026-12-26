@@ -11,9 +11,9 @@ Official open-source index, JSON Schema specification, and zero-trust validation
 
 ---
 
-## 1. SuperAI Plugin Manifest v1 (`superai-plugin.json`)
+## 1. SuperAI Plugin Manifest v2 (`superai-plugin.json` · 23 Official Categories)
 
-Every plugin entry in [`registry/registry.json`](./registry/registry.json) conforms to [`schema/superai-plugin.schema.json`](./schema/superai-plugin.schema.json) (JSON Schema Draft 2020-12):
+Every plugin entry in [`registry/registry.json`](./registry/registry.json) conforms to [`schema/superai-plugin.schema.json`](./schema/superai-plugin.schema.json) (JSON Schema Draft 2020-12) and links directly to its verified open-source repository under `https://github.com/superai-fan/`:
 
 ```json
 {
@@ -22,17 +22,22 @@ Every plugin entry in [`registry/registry.json`](./registry/registry.json) confo
   "name_en": "SuperAI ClipForge (MoneyPrinter Turbo)",
   "name_zh": "SuperAI 爆款快剪",
   "version": "1.0.0",
-  "category": "video-media",
+  "category": "vision-multimodal",
   "execution_mode": "hybrid",
   "compat": ["superai", "mcp", "dsh"],
   "license": "MIT",
-  "intent_tags": ["video", "short-video", "ecommerce", "marketing", "短视频", "电商", "爆款快剪"],
-  "summary_en": "Automated short-video assembly with script synthesis, voiceover, beat-synced B-roll, and dynamic subtitles.",
-  "summary_zh": "全自动短视频生成引擎，支持脚本创作、配音、素材智能混剪与动态字幕合成。",
+  "intent_tags": ["video", "short-video", "ecommerce", "marketing", "subtitle", "短视频", "电商", "带货", "爆款快剪"],
+  "summary_en": "Automated short-video production pipeline with script synthesis, voiceover, B-roll matching, and dynamic subtitles.",
+  "summary_zh": "全自动短视频生成引擎，支持脚本创作、智能配音、素材自动混剪与动态字幕合成。",
   "homepage": "https://superai.fan/plugins/moneyprinter-turbo",
+  "repository": "https://github.com/superai-fan/superai-01-moneyprinter-turbo",
   "zero_trust_verified": true
 }
 ```
+
+### 23 Official Categories / 23 大官方分类
+
+`security-permissions` (安全与权限) · `plugin-marketplace` (插件市场与管理) · `tools-capabilities` (工具与能力) · `workflow-automation` (工作流与自动化) · `sessions-messaging` (会话与消息) · `memory` (记忆) · `skill-packs` (技能包) · `dev-runtime` (开发与运行时) · `browser-web` (浏览器与网页) · `models-accounts` (模型与账号接入) · `identity-comms` (身份与通信) · `vision-multimodal` (视觉与多模态) · `notifications-integrations` (通知与集成) · `docs-rendering` (文档与渲染) · `usage-billing` (用量与计费) · `entertainment` (娱乐) · `voice-audio` (语音与音频) · `remote-mobile` (远程与移动端) · `themes-appearance` (主题与外观) · `agi-architecture` (AGI 架构探索) · `git-code-review` (Git 与代码评审) · `ui-enhancements` (UI 增强) · `wsl-windows-interop` (WSL 与 Windows 互操作)
 
 ### Field Reference / 核心字段说明
 
@@ -42,13 +47,14 @@ Every plugin entry in [`registry/registry.json`](./registry/registry.json) confo
 | `slug` | `string` | Unique lowercase kebab-case slug (`^[a-z0-9]+(?:-[a-z0-9]+)*$`) |
 | `name_en` / `name_zh` | `string` | Concise bilingual display names |
 | `version` | `string` | Semantic Version (`X.Y.Z`) |
-| `category` | `enum` | `video-media`, `ecommerce-growth`, `writing-office`, `study-exams`, `audio-3d`, `developer-rpa` |
+| `category` | `enum` | One of the **23 official categories** above |
 | `execution_mode` | `enum` | `cloud_mcp`, `local_bridge`, `hybrid`, `skill_md` |
 | `compat` | `string[]` | Must include `superai`; may include `mcp`, `skill_md`, `dsh` |
 | `license` | `enum` | Strictly permissive: `MIT`, `Apache-2.0`, `BSD-3-Clause`, `BSD-2-Clause`, `ISC`, `Unlicense` |
 | `intent_tags` | `string[]` | 2–15 unique bilingual intent keywords for dynamic scene routing |
 | `summary_en` / `summary_zh` | `string` | Bilingual capability descriptions |
 | `homepage` | `uri` | Verified public `https://` URL |
+| `repository` | `uri` | Verified public `https://github.com/superai-fan/<repo>` repository URL |
 | `zero_trust_verified` | `boolean` | Must be `true` after passing Zero-Trust CI & maintainer review |
 
 ---

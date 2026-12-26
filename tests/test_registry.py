@@ -1,4 +1,4 @@
-"""Automated test suite for SuperAI Plugin Registry validation and dynamic routing."""
+"""Automated test suite for SuperAI Plugin Registry v2 (23 Official Categories) and dynamic routing."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ def _sample_plugin(**overrides) -> dict:
         "name_en": "SuperAI Sample Open Tool",
         "name_zh": "SuperAI 示例开放工具",
         "version": "1.0.0",
-        "category": "developer-rpa",
+        "category": "dev-runtime",
         "execution_mode": "cloud_mcp",
         "compat": ["superai", "mcp"],
         "license": "MIT",
@@ -36,30 +36,37 @@ def _sample_plugin(**overrides) -> dict:
         "summary_en": "Clean sample plugin manifest used to verify zero-trust registry validation.",
         "summary_zh": "用于测试零信任注册表校验逻辑的标准示例插件清单。",
         "homepage": "https://superai.fan/plugins/sample-open-tool",
+        "repository": "https://github.com/superai-fan/sample-open-tool",
         "zero_trust_verified": True,
     }
     base.update(overrides)
     return base
 
 
-def test_official_registry_passes_and_has_31_clean_plugins(valid_registry: dict) -> None:
+def test_official_registry_passes_with_23_categories_and_55_live_plugins(valid_registry: dict) -> None:
     ok, errors, data = vr.validate_registry_file(vr.DEFAULT_REGISTRY_PATH)
     assert ok, f"Official registry failed validation: {errors}"
     assert errors == []
     assert data is not None
-    assert len(data["plugins"]) == 31
+    assert len(data["categories"]) == 23
+    assert len(data["plugins"]) == 55
 
     ids = {p["id"] for p in data["plugins"]}
     assert "superai-28" not in ids
     assert "superai-cut" in ids
-    assert all(f"superai-{i:02d}" in ids for i in range(1, 25))
-    assert all(f"superai-{i:02d}" in ids for i in range(51, 57))
+    assert "superai-matrix-global" in ids
+    assert all(f"superai-{i:02d}" in ids for i in range(1, 17))
+    assert all(f"superai-{i:02d}" in ids for i in range(18, 28))
+    assert all(f"superai-{i:02d}" in ids for i in range(29, 56))
+    assert all(p["repository"].startswith("https://github.com/superai-fan/") for p in data["plugins"])
 
 
 def test_schema_is_valid_draft_2020_12() -> None:
     schema = vr.load_json(vr.DEFAULT_SCHEMA_PATH)
     assert schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
     assert set(schema["required"]) == vr.REQUIRED_PLUGIN_FIELDS
+    assert set(schema["properties"]["category"]["enum"]) == vr.ALLOWED_CATEGORIES
+    assert len(schema["properties"]["category"]["enum"]) == 23
     assert set(schema["properties"]["license"]["enum"]) == vr.ALLOWED_LICENSES
     assert set(schema["properties"]["execution_mode"]["enum"]) == vr.ALLOWED_EXECUTION_MODES
 
@@ -120,13 +127,19 @@ def test_dynamic_intent_routing_ecommerce_and_video(valid_registry: dict) -> Non
     ecom_hits = vr.match_plugins(valid_registry, "电商", top_k=5)
     assert len(ecom_hits) >= 3
     ecom_slugs = {item["slug"] for item in ecom_hits}
-    assert ecom_slugs & {"iopaint-studio", "livetalking-studio", "superai-matrix-pro", "style-distiller", "moneyprinter-turbo"}
+    assert ecom_slugs & {
+        "iopaint-studio", "livetalking-studio", "superai-matrix-pro",
+        "superai-matrix-global", "style-distiller", "moneyprinter-turbo", "rapidocr-ecom",
+    }
     assert all(ecom_hits[i]["score"] >= ecom_hits[i + 1]["score"] for i in range(len(ecom_hits) - 1))
 
     video_hits = vr.match_plugins(valid_registry, "video", top_k=5)
     assert len(video_hits) >= 3
     video_slugs = {item["slug"] for item in video_hits}
-    assert video_slugs & {"superai-cut", "moneyprinter-turbo", "narrato-ai", "video-lingo", "storydiffusion-comic"}
+    assert video_slugs & {
+        "superai-cut", "moneyprinter-turbo", "narrato-ai",
+        "video-lingo", "storydiffusion-comic", "rife-videofix",
+    }
 
 
 def test_cli_validation_and_match_json_output() -> None:
@@ -138,7 +151,7 @@ def test_cli_validation_and_match_json_output() -> None:
         check=False,
     )
     assert res_validate.returncode == 0, res_validate.stderr
-    assert "VALIDATION PASSED: 31" in res_validate.stdout
+    assert "VALIDATION PASSED: 55" in res_validate.stdout
 
     res_match = subprocess.run(
         [sys.executable, str(REPO_ROOT / "scripts" / "validate_registry.py"), "--match", "电商", "--json"],
@@ -152,3 +165,4 @@ def test_cli_validation_and_match_json_output() -> None:
     assert payload["scene"] == "电商"
     assert payload["count"] >= 3
     assert payload["matches"][0]["invoke_hint"]["endpoint"] == "POST /v1/cloud-tools/invoke"
+    assert payload["matches"][0]["repository"].startswith("https://github.com/superai-fan/")

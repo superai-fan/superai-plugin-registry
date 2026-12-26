@@ -1,8 +1,125 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "registry_name": "SuperAI Official Open-Source Plugin Registry",
   "homepage": "https://superai.fan",
   "updated_at": "2026-12-26",
+  "categories": [
+    {
+      "id": "security-permissions",
+      "name_zh": "安全与权限",
+      "name_en": "Security & Permissions"
+    },
+    {
+      "id": "plugin-marketplace",
+      "name_zh": "插件市场与管理",
+      "name_en": "Plugin Marketplace & Management"
+    },
+    {
+      "id": "tools-capabilities",
+      "name_zh": "工具与能力",
+      "name_en": "Tools & Capabilities"
+    },
+    {
+      "id": "workflow-automation",
+      "name_zh": "工作流与自动化",
+      "name_en": "Workflow & Automation"
+    },
+    {
+      "id": "sessions-messaging",
+      "name_zh": "会话与消息",
+      "name_en": "Sessions & Messaging"
+    },
+    {
+      "id": "memory",
+      "name_zh": "记忆",
+      "name_en": "Memory"
+    },
+    {
+      "id": "skill-packs",
+      "name_zh": "技能包",
+      "name_en": "Skill Packs"
+    },
+    {
+      "id": "dev-runtime",
+      "name_zh": "开发与运行时",
+      "name_en": "Development & Runtime"
+    },
+    {
+      "id": "browser-web",
+      "name_zh": "浏览器与网页",
+      "name_en": "Browser & Web"
+    },
+    {
+      "id": "models-accounts",
+      "name_zh": "模型与账号接入",
+      "name_en": "Models & Account Access"
+    },
+    {
+      "id": "identity-comms",
+      "name_zh": "身份与通信",
+      "name_en": "Identity & Communications"
+    },
+    {
+      "id": "vision-multimodal",
+      "name_zh": "视觉与多模态",
+      "name_en": "Vision & Multimodal"
+    },
+    {
+      "id": "notifications-integrations",
+      "name_zh": "通知与集成",
+      "name_en": "Notifications & Integrations"
+    },
+    {
+      "id": "docs-rendering",
+      "name_zh": "文档与渲染",
+      "name_en": "Docs & Rendering"
+    },
+    {
+      "id": "usage-billing",
+      "name_zh": "用量与计费",
+      "name_en": "Usage & Billing"
+    },
+    {
+      "id": "entertainment",
+      "name_zh": "娱乐",
+      "name_en": "Entertainment"
+    },
+    {
+      "id": "voice-audio",
+      "name_zh": "语音与音频",
+      "name_en": "Voice & Audio"
+    },
+    {
+      "id": "remote-mobile",
+      "name_zh": "远程与移动端",
+      "name_en": "Remote & Mobile"
+    },
+    {
+      "id": "themes-appearance",
+      "name_zh": "主题与外观",
+      "name_en": "Themes & Appearance"
+    },
+    {
+      "id": "agi-architecture",
+      "name_zh": "AGI 架构探索",
+      "name_en": "AGI Architecture Exploration"
+    },
+    {
+      "id": "git-code-review",
+      "name_zh": "Git 与代码评审",
+      "name_en": "Git & Code Review"
+    },
+    {
+      "id": "ui-enhancements",
+      "name_zh": "UI 增强",
+      "name_en": "UI Enhancements"
+    },
+    {
+      "id": "wsl-windows-interop",
+      "name_zh": "WSL 与 Windows 互操作",
+      "name_en": "WSL & Windows Interop"
+    }
+  ],
   "plugins": [
     {
       "id": "superai-01",
@@ -10,15 +127,30 @@
       "name_en": "SuperAI ClipForge (MoneyPrinter Turbo)",
       "name_zh": "SuperAI 爆款快剪",
       "version": "1.0.0",
-      "category": "video-media",
+      "category": "vision-multimodal",
       "execution_mode": "hybrid",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "MIT",
-      "intent_tags": ["video", "short-video", "ecommerce", "marketing", "subtitle", "短视频", "电商", "带货", "爆款快剪"],
+      "intent_tags": [
+        "video",
+        "short-video",
+        "ecommerce",
+        "marketing",
+        "subtitle",
+        "短视频",
+        "电商",
+        "带货",
+        "爆款快剪"
+      ],
       "summary_en": "Automated short-video production pipeline with script synthesis, voiceover, B-roll matching, and dynamic subtitles.",
       "summary_zh": "全自动短视频生成引擎，支持脚本创作、智能配音、素材自动混剪与动态字幕合成。",
       "homepage": "https://superai.fan/plugins/moneyprinter-turbo",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-01-moneyprinter-turbo"
     },
     {
       "id": "superai-02",
@@ -26,15 +158,28 @@
       "name_en": "SuperAI Narrato Commentary",
       "name_zh": "SuperAI 影评剪辑师",
       "version": "1.0.0",
-      "category": "video-media",
+      "category": "vision-multimodal",
       "execution_mode": "hybrid",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "MIT",
-      "intent_tags": ["video", "commentary", "editing", "storytelling", "影评", "视频解说", "影视剪辑"],
+      "intent_tags": [
+        "video",
+        "commentary",
+        "editing",
+        "storytelling",
+        "影评",
+        "视频解说",
+        "影视剪辑"
+      ],
       "summary_en": "End-to-end film commentary and video recap workstation with scene understanding, script drafting, and timeline assembly.",
       "summary_zh": "一站式影视解说与剧情复盘剪辑插件，支持画面理解、解说文案生成与自动对齐成片。",
       "homepage": "https://superai.fan/plugins/narrato-ai",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-02-narrato-ai"
     },
     {
       "id": "superai-03",
@@ -42,15 +187,30 @@
       "name_en": "SuperAI VideoLingo Dubbing",
       "name_zh": "SuperAI 译影大师",
       "version": "1.0.0",
-      "category": "video-media",
+      "category": "vision-multimodal",
       "execution_mode": "hybrid",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "Apache-2.0",
-      "intent_tags": ["video", "translation", "subtitle", "dubbing", "ecommerce", "跨境", "出海", "字幕翻译", "视频配音"],
+      "intent_tags": [
+        "video",
+        "translation",
+        "subtitle",
+        "dubbing",
+        "ecommerce",
+        "跨境",
+        "出海",
+        "字幕翻译",
+        "视频配音"
+      ],
       "summary_en": "Netflix-grade video localization pipeline combining word-level ASR, context-aware translation, and voice-cloned dubbing.",
       "summary_zh": "专业级视频多语种译制引擎，支持字级时间轴识别、语境精翻、字幕烧录与声线配音。",
       "homepage": "https://superai.fan/plugins/video-lingo",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-03-video-lingo"
     },
     {
       "id": "superai-04",
@@ -58,15 +218,30 @@
       "name_en": "SuperAI IOPaint Studio",
       "name_zh": "SuperAI 魔术修图王",
       "version": "1.0.0",
-      "category": "ecommerce-growth",
+      "category": "vision-multimodal",
       "execution_mode": "local_bridge",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "Apache-2.0",
-      "intent_tags": ["image", "inpainting", "ecommerce", "product-photo", "retouch", "电商", "商品修图", "去杂物", "主图精修"],
+      "intent_tags": [
+        "image",
+        "inpainting",
+        "ecommerce",
+        "product-photo",
+        "retouch",
+        "电商",
+        "商品修图",
+        "去杂物",
+        "主图精修"
+      ],
       "summary_en": "Local-first AI image inpainting, object removal, and outpainting studio tailored for clean e-commerce product visuals.",
       "summary_zh": "本地离线 AI 图像擦除、智能补全与局部重绘工作台，专为电商商品主图精修打造。",
       "homepage": "https://superai.fan/plugins/iopaint-studio",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-04-iopaint-studio"
     },
     {
       "id": "superai-05",
@@ -74,15 +249,29 @@
       "name_en": "SuperAI CosyVoice Studio",
       "name_zh": "SuperAI 声优工坊",
       "version": "1.0.0",
-      "category": "audio-3d",
+      "category": "voice-audio",
       "execution_mode": "hybrid",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "Apache-2.0",
-      "intent_tags": ["audio", "tts", "voice", "dubbing", "video", "语音合成", "情感配音", "有声书"],
+      "intent_tags": [
+        "audio",
+        "tts",
+        "voice",
+        "dubbing",
+        "video",
+        "语音合成",
+        "情感配音",
+        "有声书"
+      ],
       "summary_en": "Expressive multilingual speech synthesis and zero-shot voice style control for narration, podcasts, and video dubbing.",
       "summary_zh": "高表现力多语种语音合成与情感控制工坊，适用于视频配音、有声内容与播客旁白。",
       "homepage": "https://superai.fan/plugins/cosyvoice-studio",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-05-cosyvoice-studio"
     },
     {
       "id": "superai-06",
@@ -90,15 +279,30 @@
       "name_en": "SuperAI LiveTalking Avatar",
       "name_zh": "SuperAI 数字人主播",
       "version": "1.0.0",
-      "category": "ecommerce-growth",
+      "category": "vision-multimodal",
       "execution_mode": "hybrid",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "Apache-2.0",
-      "intent_tags": ["video", "avatar", "livestream", "ecommerce", "digital-human", "电商", "直播", "数字人", "口播带货"],
+      "intent_tags": [
+        "video",
+        "avatar",
+        "livestream",
+        "ecommerce",
+        "digital-human",
+        "电商",
+        "直播",
+        "数字人",
+        "口播带货"
+      ],
       "summary_en": "Real-time audio-driven lip-sync digital avatar presenter for interactive product showcases and automated video broadcasts.",
       "summary_zh": "实时音频驱动口型同步数字人主播引擎，支持商品讲解、课程口播与互动直播推流。",
       "homepage": "https://superai.fan/plugins/livetalking-studio",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-06-livetalking-studio"
     },
     {
       "id": "superai-07",
@@ -106,15 +310,30 @@
       "name_en": "SuperAI PDF Craft Translator",
       "name_zh": "SuperAI 论文精译官",
       "version": "1.0.0",
-      "category": "writing-office",
+      "category": "docs-rendering",
       "execution_mode": "local_bridge",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "MIT",
-      "intent_tags": ["office", "pdf", "translation", "academic", "writing", "study", "论文翻译", "文档解析", "学术阅读"],
+      "intent_tags": [
+        "office",
+        "pdf",
+        "translation",
+        "academic",
+        "writing",
+        "study",
+        "论文翻译",
+        "文档解析",
+        "学术阅读"
+      ],
       "summary_en": "Layout-preserving PDF and scanned book parser that converts academic papers into structured Markdown and bilingual translations.",
       "summary_zh": "保留公式与排版的 PDF 与扫描书解析插件，一键转换学术论文为结构化双语译文。",
       "homepage": "https://superai.fan/plugins/pdf-craft-translator",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-07-pdf-craft-translator"
     },
     {
       "id": "superai-08",
@@ -122,15 +341,29 @@
       "name_en": "SuperAI Presenton Slides",
       "name_zh": "SuperAI 智绘PPT",
       "version": "1.0.0",
-      "category": "writing-office",
+      "category": "docs-rendering",
       "execution_mode": "hybrid",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "Apache-2.0",
-      "intent_tags": ["office", "ppt", "slides", "presentation", "writing", "办公", "汇报", "幻灯片生成"],
+      "intent_tags": [
+        "office",
+        "ppt",
+        "slides",
+        "presentation",
+        "writing",
+        "办公",
+        "汇报",
+        "幻灯片生成"
+      ],
       "summary_en": "Structured AI slide deck generator that turns outlines, briefs, or reports into editable PPTX presentations.",
       "summary_zh": "结构化 AI 幻灯片生成引擎，将大纲、文档与汇报要点一键排版为可编辑 PPTX。",
       "homepage": "https://superai.fan/plugins/presenton-ppt",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-08-presenton-ppt"
     },
     {
       "id": "superai-09",
@@ -138,15 +371,31 @@
       "name_en": "SuperAI BiliNote Distiller",
       "name_zh": "SuperAI 爆文转化器",
       "version": "1.0.0",
-      "category": "ecommerce-growth",
+      "category": "docs-rendering",
       "execution_mode": "cloud_mcp",
-      "compat": ["superai", "mcp", "skill_md", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "skill_md",
+        "dsh"
+      ],
       "license": "MIT",
-      "intent_tags": ["writing", "video", "notes", "ecommerce", "matrix", "content-repurpose", "爆文", "视频转图文", "电商种草"],
+      "intent_tags": [
+        "writing",
+        "video",
+        "notes",
+        "ecommerce",
+        "matrix",
+        "content-repurpose",
+        "爆文",
+        "视频转图文",
+        "电商种草"
+      ],
       "summary_en": "Extracts timestamped transcripts, visual keyframes, and structured articles from long videos for multi-channel repurposing.",
       "summary_zh": "自动提取长视频字幕、关键画面与核心结构，一键改写为图文笔记与种草长文。",
       "homepage": "https://superai.fan/plugins/bilinote-doc",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-09-bilinote-doc"
     },
     {
       "id": "superai-10",
@@ -154,15 +403,29 @@
       "name_en": "SuperAI ACE Music Box",
       "name_zh": "SuperAI 音乐魔盒",
       "version": "1.0.0",
-      "category": "audio-3d",
+      "category": "voice-audio",
       "execution_mode": "hybrid",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "Apache-2.0",
-      "intent_tags": ["audio", "music", "bgm", "soundtrack", "video", "配乐", "作曲", "背景音乐"],
+      "intent_tags": [
+        "audio",
+        "music",
+        "bgm",
+        "soundtrack",
+        "video",
+        "配乐",
+        "作曲",
+        "背景音乐"
+      ],
       "summary_en": "Generative soundtrack and lyrics-to-song studio for royalty-free video BGM, jingles, and mood-aligned audio tracks.",
       "summary_zh": "AI 原创配乐与词曲生成工坊，快速创作适配短视频、广告与播客的无版权背景音乐。",
       "homepage": "https://superai.fan/plugins/ace-music-box",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-10-ace-music-box"
     },
     {
       "id": "superai-11",
@@ -170,15 +433,29 @@
       "name_en": "SuperAI Meetily Secretary",
       "name_zh": "SuperAI 会议秘书",
       "version": "1.0.0",
-      "category": "writing-office",
+      "category": "sessions-messaging",
       "execution_mode": "local_bridge",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "MIT",
-      "intent_tags": ["office", "meeting", "transcription", "minutes", "audio", "会议纪要", "语音转写", "办公"],
+      "intent_tags": [
+        "office",
+        "meeting",
+        "transcription",
+        "minutes",
+        "audio",
+        "会议纪要",
+        "语音转写",
+        "办公"
+      ],
       "summary_en": "Privacy-first local meeting recorder that transcribes discussions and extracts decisions, owners, and action items.",
       "summary_zh": "隐私优先的本地会议记录助手，实时语音转写并自动提炼决议、负责人与待办事项。",
       "homepage": "https://superai.fan/plugins/meetily-secretary",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-11-meetily-secretary"
     },
     {
       "id": "superai-12",
@@ -186,15 +463,30 @@
       "name_en": "SuperAI UI-TARS RPA",
       "name_zh": "SuperAI 智行助手",
       "version": "1.0.0",
-      "category": "developer-rpa",
+      "category": "workflow-automation",
       "execution_mode": "local_bridge",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "Apache-2.0",
-      "intent_tags": ["rpa", "automation", "gui-agent", "desktop", "workflow", "office", "自动化", "桌面代理", "流程机器人"],
+      "intent_tags": [
+        "rpa",
+        "automation",
+        "gui-agent",
+        "desktop",
+        "workflow",
+        "office",
+        "自动化",
+        "桌面代理",
+        "流程机器人"
+      ],
       "summary_en": "Vision-driven desktop GUI automation agent that executes repetitive multi-step workflows safely under user supervision.",
       "summary_zh": "视觉驱动桌面 GUI 自动化代理，在用户授权边界内自动执行跨软件重复办公流程。",
       "homepage": "https://superai.fan/plugins/uitars-rpa",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-12-uitars-rpa"
     },
     {
       "id": "superai-13",
@@ -202,15 +494,28 @@
       "name_en": "SuperAI Airi Companion",
       "name_zh": "SuperAI 二次元桌宠",
       "version": "1.0.0",
-      "category": "audio-3d",
+      "category": "entertainment",
       "execution_mode": "local_bridge",
-      "compat": ["superai", "dsh"],
+      "compat": [
+        "superai",
+        "dsh"
+      ],
       "license": "MIT",
-      "intent_tags": ["companion", "voice", "desktop", "3d", "character", "桌宠", "语音交互", "虚拟陪伴"],
+      "intent_tags": [
+        "companion",
+        "voice",
+        "desktop",
+        "3d",
+        "character",
+        "桌宠",
+        "语音交互",
+        "虚拟陪伴"
+      ],
       "summary_en": "Interactive desktop AI character companion with real-time voice dialogue, Live2D/VRM expressions, and lightweight assistant triggers.",
       "summary_zh": "支持实时语音对话与 Live2D/VRM 表情联动的桌面虚拟助手，提供轻量化效率提醒与陪伴。",
       "homepage": "https://superai.fan/plugins/airi-companion",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-13-airi-companion"
     },
     {
       "id": "superai-14",
@@ -218,15 +523,29 @@
       "name_en": "SuperAI StoryDiffusion Comic",
       "name_zh": "SuperAI 漫剧画坊",
       "version": "1.0.0",
-      "category": "video-media",
+      "category": "vision-multimodal",
       "execution_mode": "hybrid",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "Apache-2.0",
-      "intent_tags": ["video", "comic", "storyboard", "illustration", "storytelling", "漫剧", "分镜", "连环画"],
+      "intent_tags": [
+        "video",
+        "comic",
+        "storyboard",
+        "illustration",
+        "storytelling",
+        "漫剧",
+        "分镜",
+        "连环画"
+      ],
       "summary_en": "Character-consistent storyboard and comic panel generator for illustrated short dramas, novels, and visual scripts.",
       "summary_zh": "人物画风一致的漫剧分镜与连环画创作引擎，支持网文转绘本与短视频动态分镜。",
       "homepage": "https://superai.fan/plugins/storydiffusion-comic",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-14-storydiffusion-comic"
     },
     {
       "id": "superai-15",
@@ -234,15 +553,29 @@
       "name_en": "SuperAI AI-Town Sandbox",
       "name_zh": "SuperAI 幻境剧场",
       "version": "1.0.0",
-      "category": "developer-rpa",
+      "category": "agi-architecture",
       "execution_mode": "hybrid",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "MIT",
-      "intent_tags": ["multi-agent", "simulation", "rpg", "sandbox", "storytelling", "多智能体", "沙盒推演", "剧情剧场"],
+      "intent_tags": [
+        "multi-agent",
+        "simulation",
+        "rpg",
+        "sandbox",
+        "storytelling",
+        "多智能体",
+        "沙盒推演",
+        "剧情剧场"
+      ],
       "summary_en": "Interactive multi-agent virtual world sandbox where autonomous characters converse, remember events, and evolve stories.",
       "summary_zh": "多智能体自主交互虚拟沙盒剧场，角色拥有持久记忆与社交演化能力，支持剧本推演。",
       "homepage": "https://superai.fan/plugins/aitown-rpg",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-15-aitown-rpg"
     },
     {
       "id": "superai-16",
@@ -250,31 +583,29 @@
       "name_en": "SuperAI Open Notebook Podcast",
       "name_zh": "SuperAI 知识播客工坊",
       "version": "1.0.0",
-      "category": "audio-3d",
+      "category": "voice-audio",
       "execution_mode": "hybrid",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "MIT",
-      "intent_tags": ["audio", "podcast", "study", "notes", "knowledge", "播客", "知识库", "学习总结"],
+      "intent_tags": [
+        "audio",
+        "podcast",
+        "study",
+        "notes",
+        "knowledge",
+        "播客",
+        "知识库",
+        "学习总结"
+      ],
       "summary_en": "Research notebook that synthesizes uploaded documents into multi-speaker audio podcasts and structured study guides.",
       "summary_zh": "个人研究笔记与双人播客生成工坊，将长文档与资料自动转化为听觉播客与学习提纲。",
       "homepage": "https://superai.fan/plugins/open-notebook-podcast",
-      "zero_trust_verified": true
-    },
-    {
-      "id": "superai-17",
-      "slug": "triposr-3d",
-      "name_en": "SuperAI TripoSR 3D",
-      "name_zh": "SuperAI 单图三维建模",
-      "version": "1.0.0",
-      "category": "audio-3d",
-      "execution_mode": "hybrid",
-      "compat": ["superai", "mcp", "dsh"],
-      "license": "MIT",
-      "intent_tags": ["3d", "mesh", "modeling", "ecommerce", "image-to-3d", "三维建模", "商品3D展示", "电商"],
-      "summary_en": "Sub-second single-image to 3D textured mesh reconstruction for e-commerce 3D previews, prototypes, and game assets.",
-      "summary_zh": "秒级单图生成带纹理三维网格模型引擎，适用于电商商品 3D 展示、工业原型与素材制作。",
-      "homepage": "https://superai.fan/plugins/triposr-3d",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-16-open-notebook-podcast"
     },
     {
       "id": "superai-18",
@@ -282,15 +613,30 @@
       "name_en": "SuperAI LightRAG Brain",
       "name_zh": "SuperAI 知识图谱大脑",
       "version": "1.0.0",
-      "category": "writing-office",
+      "category": "memory",
       "execution_mode": "cloud_mcp",
-      "compat": ["superai", "mcp", "skill_md", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "skill_md",
+        "dsh"
+      ],
       "license": "MIT",
-      "intent_tags": ["rag", "knowledge-graph", "office", "search", "study", "知识库", "检索增强", "文档问答"],
+      "intent_tags": [
+        "rag",
+        "knowledge-graph",
+        "office",
+        "search",
+        "study",
+        "知识库",
+        "检索增强",
+        "文档问答"
+      ],
       "summary_en": "Graph-augmented retrieval engine indexing team docs, SOPs, and notes for accurate, citation-backed knowledge Q&A.",
       "summary_zh": "轻量级知识图谱增强检索引擎，支持本地文档与知识库构建并提供可溯源精准问答。",
       "homepage": "https://superai.fan/plugins/lightrag-brain",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-18-lightrag-brain"
     },
     {
       "id": "superai-19",
@@ -298,15 +644,29 @@
       "name_en": "SuperAI RealChar Tutor",
       "name_zh": "SuperAI 实时口语私教",
       "version": "1.0.0",
-      "category": "study-exams",
+      "category": "voice-audio",
       "execution_mode": "hybrid",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "Apache-2.0",
-      "intent_tags": ["study", "tutor", "language", "voice", "speaking", "口语练习", "外语私教", "学习"],
+      "intent_tags": [
+        "study",
+        "tutor",
+        "language",
+        "voice",
+        "speaking",
+        "口语练习",
+        "外语私教",
+        "学习"
+      ],
       "summary_en": "Low-latency conversational voice tutor for spoken language drills, mock interviews, and interactive pronunciation feedback.",
       "summary_zh": "低延迟实时语音对话外语私教，支持场景化口语对练、模拟面试与发音纠错反馈。",
       "homepage": "https://superai.fan/plugins/realchar-tutor",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-19-realchar-tutor"
     },
     {
       "id": "superai-20",
@@ -314,15 +674,30 @@
       "name_en": "SuperAI Real-ESRGAN Upscaler",
       "name_zh": "SuperAI 超清画质修复",
       "version": "1.0.0",
-      "category": "ecommerce-growth",
+      "category": "vision-multimodal",
       "execution_mode": "local_bridge",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "MIT",
-      "intent_tags": ["image", "upscale", "restoration", "ecommerce", "product-photo", "电商", "超分辨率", "高清修复", "细节增强"],
+      "intent_tags": [
+        "image",
+        "upscale",
+        "restoration",
+        "ecommerce",
+        "product-photo",
+        "电商",
+        "超分辨率",
+        "高清修复",
+        "细节增强"
+      ],
       "summary_en": "Batch super-resolution and detail restoration engine upgrading low-resolution product shots and archival photos to crisp 4K.",
       "summary_zh": "批量超分辨率放大与细节修复工具，一键将模糊商品图与老照片无损提升至 4K 清爽画质。",
       "homepage": "https://superai.fan/plugins/realesrgan-photo",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-20-realesrgan-photo"
     },
     {
       "id": "superai-21",
@@ -330,15 +705,30 @@
       "name_en": "SuperAI Resume Matcher",
       "name_zh": "SuperAI 智能简历匹配官",
       "version": "1.0.0",
-      "category": "writing-office",
+      "category": "tools-capabilities",
       "execution_mode": "cloud_mcp",
-      "compat": ["superai", "mcp", "skill_md", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "skill_md",
+        "dsh"
+      ],
       "license": "Apache-2.0",
-      "intent_tags": ["office", "resume", "career", "writing", "hr", "简历优化", "求职", "岗位匹配"],
+      "intent_tags": [
+        "office",
+        "resume",
+        "career",
+        "writing",
+        "hr",
+        "简历优化",
+        "求职",
+        "岗位匹配"
+      ],
       "summary_en": "ATS-aware resume analyzer that scores role alignment against job descriptions and suggests high-impact bullet revisions.",
       "summary_zh": "面向求职与招聘场景的智能简历诊断工具，精准比对岗位 JD 并给出量化润色建议。",
       "homepage": "https://superai.fan/plugins/resume-matcher",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-21-resume-matcher"
     },
     {
       "id": "superai-22",
@@ -346,15 +736,29 @@
       "name_en": "SuperAI ezBookkeeping Report",
       "name_zh": "SuperAI 财务记账报表",
       "version": "1.0.0",
-      "category": "writing-office",
+      "category": "usage-billing",
       "execution_mode": "local_bridge",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "MIT",
-      "intent_tags": ["office", "finance", "bookkeeping", "report", "ecommerce", "记账", "财务报表", "电商对账"],
+      "intent_tags": [
+        "office",
+        "finance",
+        "bookkeeping",
+        "report",
+        "ecommerce",
+        "记账",
+        "财务报表",
+        "电商对账"
+      ],
       "summary_en": "Self-hosted personal and small-studio bookkeeping plugin with multi-currency ledgers, cashflow charts, and CSV reconciliation.",
       "summary_zh": "本地自托管轻量化记账与收支报表插件，支持多币种账本、现金流趋势分析与对账导出。",
       "homepage": "https://superai.fan/plugins/ezbookkeeping-report",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-22-ezbookkeeping-report"
     },
     {
       "id": "superai-23",
@@ -362,15 +766,30 @@
       "name_en": "SuperAI Screenshot-to-Code",
       "name_zh": "SuperAI 截图生成代码",
       "version": "1.0.0",
-      "category": "developer-rpa",
+      "category": "ui-enhancements",
       "execution_mode": "cloud_mcp",
-      "compat": ["superai", "mcp", "skill_md", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "skill_md",
+        "dsh"
+      ],
       "license": "MIT",
-      "intent_tags": ["developer", "frontend", "ui", "codegen", "html", "前端开发", "设计稿转代码", "页面生成"],
+      "intent_tags": [
+        "developer",
+        "frontend",
+        "ui",
+        "codegen",
+        "html",
+        "前端开发",
+        "设计稿转代码",
+        "页面生成"
+      ],
       "summary_en": "Converts UI screenshots, wireframes, and design mockups into clean, responsive HTML, Tailwind CSS, React, or Vue code.",
       "summary_zh": "将界面截图、线框图与设计稿一键还原为整洁响应式的 HTML/Tailwind/React/Vue 前端代码。",
       "homepage": "https://superai.fan/plugins/screenshot-to-code",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-23-screenshot-to-code"
     },
     {
       "id": "superai-24",
@@ -378,14 +797,775 @@
       "name_en": "SuperAI Basic Pitch Transcriber",
       "name_zh": "SuperAI 音频扒谱师",
       "version": "1.0.0",
-      "category": "audio-3d",
+      "category": "voice-audio",
       "execution_mode": "local_bridge",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "Apache-2.0",
-      "intent_tags": ["audio", "music", "midi", "transcription", "guitar", "扒谱", "音频转MIDI", "乐谱"],
+      "intent_tags": [
+        "audio",
+        "music",
+        "midi",
+        "transcription",
+        "guitar",
+        "扒谱",
+        "音频转MIDI",
+        "乐谱"
+      ],
       "summary_en": "Lightweight polyphonic audio-to-MIDI note transcriber with pitch-bend detection for guitar, piano, and studio stems.",
       "summary_zh": "轻量级复音音频转 MIDI 扒谱工具，支持吉他、钢琴与人声旋律精准识别并导出工程谱。",
       "homepage": "https://superai.fan/plugins/basic-pitch-guitar",
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-24-basic-pitch-guitar"
+    },
+    {
+      "id": "superai-25",
+      "slug": "next-ai-drawio",
+      "name_en": "SuperAI DrawFlow Studio",
+      "name_zh": "SuperAI 架构画图师",
+      "version": "1.0.0",
+      "category": "docs-rendering",
+      "execution_mode": "hybrid",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "Apache-2.0",
+      "intent_tags": [
+        "diagram",
+        "drawio",
+        "architecture",
+        "flowchart",
+        "docs",
+        "架构图",
+        "流程图",
+        "图表生成"
+      ],
+      "summary_en": "Natural-language architecture diagram and flowchart studio generating editable Draw.io XML canvases with live previews.",
+      "summary_zh": "自然语言一键生成系统架构图、泳道图与可编辑 Draw.io 矢量流程图的渲染工作台。",
+      "homepage": "https://superai.fan/plugins/next-ai-drawio",
+      "repository": "https://github.com/superai-fan/superai-25-next-ai-drawio",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-26",
+      "slug": "pygwalker-dataviz",
+      "name_en": "SuperAI TableViz Studio",
+      "name_zh": "SuperAI 表格智析台",
+      "version": "1.0.0",
+      "category": "tools-capabilities",
+      "execution_mode": "local_bridge",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "Apache-2.0",
+      "intent_tags": [
+        "data",
+        "csv",
+        "excel",
+        "sql",
+        "charts",
+        "表格分析",
+        "可视化",
+        "数据看板"
+      ],
+      "summary_en": "Local-first CSV, Excel, and SQL exploratory analytics studio with drag-and-drop visual charts and natural-language queries.",
+      "summary_zh": "本地离线 Excel/CSV/SQL 数据分析与交互式图表可视化工作台，支持自然语言问数。",
+      "homepage": "https://superai.fan/plugins/pygwalker-dataviz",
+      "repository": "https://github.com/superai-fan/superai-26-pygwalker-dataviz",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-27",
+      "slug": "mindmap-studio",
+      "name_en": "SuperAI MindMap Studio",
+      "name_zh": "SuperAI 灵感导图台",
+      "version": "1.0.0",
+      "category": "docs-rendering",
+      "execution_mode": "local_bridge",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "mindmap",
+        "brainstorm",
+        "outline",
+        "notes",
+        "思维导图",
+        "灵感整理",
+        "大纲"
+      ],
+      "summary_en": "Interactive mind-map studio converting articles, PDFs, and brainstorming outlines into structured visual trees.",
+      "summary_zh": "支持文章、文档与灵感大纲一键转为结构化思维导图的本地可视化创作台。",
+      "homepage": "https://superai.fan/plugins/mindmap-studio",
+      "repository": "https://github.com/superai-fan/superai-27-mindmap-studio",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-29",
+      "slug": "deepfilternet-audio",
+      "name_en": "SuperAI CleanAudio Studio",
+      "name_zh": "SuperAI 播客降噪台",
+      "version": "1.0.0",
+      "category": "voice-audio",
+      "execution_mode": "local_bridge",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "audio",
+        "denoise",
+        "podcast",
+        "voice",
+        "broadcast",
+        "降噪",
+        "音频修复",
+        "播客"
+      ],
+      "summary_en": "Offline deep-filtering speech enhancement and background noise removal workstation for podcasts, calls, and lectures.",
+      "summary_zh": "离线深度语音降噪与广播级人声精修工作台，专为播客、录音与网课清晰化打造。",
+      "homepage": "https://superai.fan/plugins/deepfilternet-audio",
+      "repository": "https://github.com/superai-fan/superai-29-deepfilternet-audio",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-30",
+      "slug": "vtracer-svg",
+      "name_en": "SuperAI VectorSVG Studio",
+      "name_zh": "SuperAI 矢量图标坊",
+      "version": "1.0.0",
+      "category": "themes-appearance",
+      "execution_mode": "local_bridge",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "svg",
+        "vector",
+        "logo",
+        "icons",
+        "design",
+        "矢量图",
+        "图标设计",
+        "Logo转换"
+      ],
+      "summary_en": "Lossless bitmap-to-color-SVG vectorizer for crisp logos, UI icons, and scalable brand assets.",
+      "summary_zh": "位图与 Logo 一键无损转可编辑彩色 SVG 矢量图标的轻量级视觉设计工坊。",
+      "homepage": "https://superai.fan/plugins/vtracer-svg",
+      "repository": "https://github.com/superai-fan/superai-30-vtracer-svg",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-31",
+      "slug": "novel-writer",
+      "name_en": "SuperAI NovelCraft Studio",
+      "name_zh": "SuperAI 故事大纲坊",
+      "version": "1.0.0",
+      "category": "docs-rendering",
+      "execution_mode": "hybrid",
+      "compat": [
+        "superai",
+        "mcp",
+        "skill_md",
+        "dsh"
+      ],
+      "license": "Apache-2.0",
+      "intent_tags": [
+        "writing",
+        "novel",
+        "outline",
+        "script",
+        "storytelling",
+        "故事大纲",
+        "剧本写作",
+        "小说"
+      ],
+      "summary_en": "Distraction-free AI story outline and episodic script editor with world-building notes and slash-command drafting.",
+      "summary_zh": "支持斜杠命令续写、分幕大纲与短剧分镜脚本编排的沉浸式故事创作工作台。",
+      "homepage": "https://superai.fan/plugins/novel-writer",
+      "repository": "https://github.com/superai-fan/superai-31-novel-writer",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-32",
+      "slug": "crawl4ai-archiver",
+      "name_en": "SuperAI WebArchive Studio",
+      "name_zh": "SuperAI 网页归档通",
+      "version": "1.0.0",
+      "category": "browser-web",
+      "execution_mode": "local_bridge",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "Apache-2.0",
+      "intent_tags": [
+        "web",
+        "browser",
+        "markdown",
+        "archive",
+        "docs",
+        "网页归档",
+        "文档提取",
+        "知识采集"
+      ],
+      "summary_en": "Clean public web-page and documentation archiver converting URLs into LLM-ready Markdown and structured JSON.",
+      "summary_zh": "公开网页与技术文档一键转干净 Markdown 与结构化 JSON 的本地知识归档助手。",
+      "homepage": "https://superai.fan/plugins/crawl4ai-archiver",
+      "repository": "https://github.com/superai-fan/superai-32-crawl4ai-archiver",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-33",
+      "slug": "rapidocr-ecom",
+      "name_en": "SuperAI EcomSnap Studio",
+      "name_zh": "SuperAI 电商图译坊",
+      "version": "1.0.0",
+      "category": "vision-multimodal",
+      "execution_mode": "local_bridge",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "Apache-2.0",
+      "intent_tags": [
+        "ocr",
+        "ecommerce",
+        "translation",
+        "image",
+        "product-photo",
+        "电商",
+        "图片翻译",
+        "文字识别"
+      ],
+      "summary_en": "Offline multilingual OCR and product-image text translation studio built for cross-border e-commerce listings.",
+      "summary_zh": "离线多语言商品图 OCR 识别、详情页翻译与跨境电商文案精修工作台。",
+      "homepage": "https://superai.fan/plugins/rapidocr-ecom",
+      "repository": "https://github.com/superai-fan/superai-33-rapidocr-ecom",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-34",
+      "slug": "bruno-apitest",
+      "name_en": "SuperAI ApiLab Studio",
+      "name_zh": "SuperAI 接口调试台",
+      "version": "1.0.0",
+      "category": "dev-runtime",
+      "execution_mode": "local_bridge",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "api",
+        "http",
+        "testing",
+        "developer",
+        "rest",
+        "接口调试",
+        "自动化测试",
+        "开发工具"
+      ],
+      "summary_en": "Git-friendly local-first API client with AI test-case generation, assertions, and OpenAPI collection inspection.",
+      "summary_zh": "本地优先、Git 友好的 REST API 调试与 AI 自动测试用例生成开发工作台。",
+      "homepage": "https://superai.fan/plugins/bruno-apitest",
+      "repository": "https://github.com/superai-fan/superai-34-bruno-apitest",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-35",
+      "slug": "fsrs-flashcards",
+      "name_en": "SuperAI MemoCard Studio",
+      "name_zh": "SuperAI 记忆闪卡官",
+      "version": "1.0.0",
+      "category": "memory",
+      "execution_mode": "local_bridge",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "memory",
+        "flashcards",
+        "fsrs",
+        "study",
+        "spaced-repetition",
+        "记忆闪卡",
+        "间隔复习",
+        "学习"
+      ],
+      "summary_en": "FSRS-5 spaced-repetition flashcard studio that distills notes into high-retention study decks with review analytics.",
+      "summary_zh": "基于 FSRS 科学遗忘曲线的智能知识闪卡生成与长期记忆复习管理工作台。",
+      "homepage": "https://superai.fan/plugins/fsrs-flashcards",
+      "repository": "https://github.com/superai-fan/superai-35-fsrs-flashcards",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-36",
+      "slug": "markitdown-docdiff",
+      "name_en": "SuperAI DocDiff Studio",
+      "name_zh": "SuperAI 文档比对通",
+      "version": "1.0.0",
+      "category": "docs-rendering",
+      "execution_mode": "local_bridge",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "docs",
+        "diff",
+        "markdown",
+        "office",
+        "contract",
+        "文档比对",
+        "版本差异",
+        "格式转换"
+      ],
+      "summary_en": "Offline multi-format document converter and clause-level diff viewer highlighting material version changes.",
+      "summary_zh": "离线多格式文档转 Markdown 与条款级版本差异比对、重点变更高亮审阅工具。",
+      "homepage": "https://superai.fan/plugins/markitdown-docdiff",
+      "repository": "https://github.com/superai-fan/superai-36-markitdown-docdiff",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-37",
+      "slug": "kap-screencast",
+      "name_en": "SuperAI DemoCast Studio",
+      "name_zh": "SuperAI 丝滑录屏台",
+      "version": "1.0.0",
+      "category": "vision-multimodal",
+      "execution_mode": "local_bridge",
+      "compat": [
+        "superai",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "screencast",
+        "video",
+        "demo",
+        "recording",
+        "product",
+        "录屏",
+        "演示视频",
+        "产品录制"
+      ],
+      "summary_en": "Product-demo screen recorder with smooth cursor zoom, stylish framing backdrops, and clean MP4/GIF export.",
+      "summary_zh": "产品演示录屏与智能光标缩放聚焦工坊，一键套壳高颜值背景导出高清演示视频。",
+      "homepage": "https://superai.fan/plugins/kap-screencast",
+      "repository": "https://github.com/superai-fan/superai-37-kap-screencast",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-38",
+      "slug": "fabric-poster",
+      "name_en": "SuperAI CoverCraft Studio",
+      "name_zh": "SuperAI 封面海报坊",
+      "version": "1.0.0",
+      "category": "themes-appearance",
+      "execution_mode": "local_bridge",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "poster",
+        "cover",
+        "design",
+        "ecommerce",
+        "canvas",
+        "封面设计",
+        "海报排版",
+        "电商主图"
+      ],
+      "summary_en": "Canvas-based cover and poster layout studio for social thumbnails, article headers, and e-commerce promos.",
+      "summary_zh": "面向社交封面、文章头图与电商海报的画布排版设计工坊，支持模板与一键出图。",
+      "homepage": "https://superai.fan/plugins/fabric-poster",
+      "repository": "https://github.com/superai-fan/superai-38-fabric-poster",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-39",
+      "slug": "akshare-finsheet",
+      "name_en": "SuperAI FinSheet Studio",
+      "name_zh": "SuperAI 财报看板通",
+      "version": "1.0.0",
+      "category": "usage-billing",
+      "execution_mode": "local_bridge",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "finance",
+        "reports",
+        "spreadsheet",
+        "metrics",
+        "analytics",
+        "财报看板",
+        "财务分析",
+        "三表拆解"
+      ],
+      "summary_en": "Local financial statement parser and visual dashboard for public PDF/CSV balance sheets, income, and cashflow metrics.",
+      "summary_zh": "本地公开财报 PDF/CSV 财务三表指标解析与可视化看板工具（纯数据分析，非投资建议）。",
+      "homepage": "https://superai.fan/plugins/akshare-finsheet",
+      "repository": "https://github.com/superai-fan/superai-39-akshare-finsheet",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-40",
+      "slug": "demucs-audiomix",
+      "name_en": "SuperAI StemMix Studio",
+      "name_zh": "SuperAI 音轨分离台",
+      "version": "1.0.0",
+      "category": "voice-audio",
+      "execution_mode": "hybrid",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "audio",
+        "stems",
+        "vocals",
+        "music",
+        "mixing",
+        "音轨分离",
+        "伴奏提取",
+        "混音"
+      ],
+      "summary_en": "Multi-stem music source separation studio splitting vocals, drums, bass, and accompaniment for clean remixing.",
+      "summary_zh": "高精度人声、伴奏、鼓点与贝斯多轨音频分离与混音工作台。",
+      "homepage": "https://superai.fan/plugins/demucs-audiomix",
+      "repository": "https://github.com/superai-fan/superai-40-demucs-audiomix",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-41",
+      "slug": "rife-videofix",
+      "name_en": "SuperAI RifeFlow Studio",
+      "name_zh": "SuperAI 丝滑补帧台",
+      "version": "1.0.0",
+      "category": "vision-multimodal",
+      "execution_mode": "hybrid",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "video",
+        "interpolation",
+        "60fps",
+        "slow-motion",
+        "restoration",
+        "视频补帧",
+        "慢动作",
+        "流畅修复"
+      ],
+      "summary_en": "Real-time intermediate flow frame interpolation studio upgrading footage to fluid 60fps/120fps and clean slow-motion.",
+      "summary_zh": "AI 视频 60fps/120fps 流畅补帧、丝滑慢动作插帧与老片帧率修复工作台。",
+      "homepage": "https://superai.fan/plugins/rife-videofix",
+      "repository": "https://github.com/superai-fan/superai-41-rife-videofix",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-42",
+      "slug": "supersplat-3dscene",
+      "name_en": "SuperAI SplatScene Studio",
+      "name_zh": "SuperAI 3D 漫游台",
+      "version": "1.0.0",
+      "category": "vision-multimodal",
+      "execution_mode": "local_bridge",
+      "compat": [
+        "superai",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "3d",
+        "3dgs",
+        "gaussian-splatting",
+        "webgl",
+        "spatial",
+        "三维漫游",
+        "实景展示",
+        "空间编辑"
+      ],
+      "summary_en": "WebGL 3D Gaussian Splatting viewer and scene editor for interactive spatial walkthroughs and real-world showcases.",
+      "summary_zh": "WebGL 3D 高斯泼溅实景漫游、空间剪裁与全景交互展示工作台。",
+      "homepage": "https://superai.fan/plugins/supersplat-3dscene",
+      "repository": "https://github.com/superai-fan/superai-42-supersplat-3dscene",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-43",
+      "slug": "marktext-publisher",
+      "name_en": "SuperAI MarkPub Studio",
+      "name_zh": "SuperAI 写作发布台",
+      "version": "1.0.0",
+      "category": "docs-rendering",
+      "execution_mode": "local_bridge",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "markdown",
+        "writing",
+        "publishing",
+        "themes",
+        "blog",
+        "排版发布",
+        "技术写作",
+        "多端适配"
+      ],
+      "summary_en": "WYSIWYG Markdown writing and multi-theme typesetting studio ready for blogs, newsletters, and documentation portals.",
+      "summary_zh": "所见即所得 Markdown 写作、多主题精美排版与多平台一键同步发布工作台。",
+      "homepage": "https://superai.fan/plugins/marktext-publisher",
+      "repository": "https://github.com/superai-fan/superai-43-marktext-publisher",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-44",
+      "slug": "xyflow-workflow",
+      "name_en": "SuperAI FlowCanvas Studio",
+      "name_zh": "SuperAI 流程画布台",
+      "version": "1.0.0",
+      "category": "workflow-automation",
+      "execution_mode": "hybrid",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "workflow",
+        "automation",
+        "node-graph",
+        "pipeline",
+        "prompts",
+        "流程编排",
+        "节点画布",
+        "自动化"
+      ],
+      "summary_en": "Visual node-graph workflow studio for chaining prompts, local tools, and batch pipelines on a clean local canvas.",
+      "summary_zh": "轻量化本地 AI 节点编排画布，支持提示词链、批处理与工具流可视化连线执行。",
+      "homepage": "https://superai.fan/plugins/xyflow-workflow",
+      "repository": "https://github.com/superai-fan/superai-44-xyflow-workflow",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-45",
+      "slug": "faster-whisper-listen",
+      "name_en": "SuperAI ShadowListen Studio",
+      "name_zh": "SuperAI 英语精听台",
+      "version": "1.0.0",
+      "category": "voice-audio",
+      "execution_mode": "local_bridge",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "audio",
+        "asr",
+        "whisper",
+        "listening",
+        "study",
+        "英语精听",
+        "词级字幕",
+        "跟读训练"
+      ],
+      "summary_en": "Word-level speech transcription and shadowing studio turning podcasts and clips into interactive listening drills.",
+      "summary_zh": "基于离线词级字幕识别的播客与外语精听、盲听挖空与跟读打卡工作台。",
+      "homepage": "https://superai.fan/plugins/faster-whisper-listen",
+      "repository": "https://github.com/superai-fan/superai-45-faster-whisper-listen",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-46",
+      "slug": "superprod-coach",
+      "name_en": "SuperAI FocusCoach Studio",
+      "name_zh": "SuperAI 专注复盘官",
+      "version": "1.0.0",
+      "category": "workflow-automation",
+      "execution_mode": "local_bridge",
+      "compat": [
+        "superai",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "productivity",
+        "timeboxing",
+        "habits",
+        "review",
+        "focus",
+        "专注复盘",
+        "时间管理",
+        "习惯打卡"
+      ],
+      "summary_en": "Local-first focus timer, timeboxing tracker, and daily AI reflection coach for deep work consistency.",
+      "summary_zh": "本地优先的专注时间块管理、习惯打卡与每日 AI 深度复盘效率教练工作台。",
+      "homepage": "https://superai.fan/plugins/superprod-coach",
+      "repository": "https://github.com/superai-fan/superai-46-superprod-coach",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-47",
+      "slug": "squoosh-imgbox",
+      "name_en": "SuperAI PixelShrink Studio",
+      "name_zh": "SuperAI 极速图压箱",
+      "version": "1.0.0",
+      "category": "tools-capabilities",
+      "execution_mode": "local_bridge",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "Apache-2.0",
+      "intent_tags": [
+        "image",
+        "compression",
+        "avif",
+        "webp",
+        "privacy",
+        "图片压缩",
+        "格式转换",
+        "去EXIF"
+      ],
+      "summary_en": "Offline batch image compressor supporting AVIF, WebP, and MozJPEG transcoding with one-click EXIF metadata stripping.",
+      "summary_zh": "离线批量图片极限压缩、AVIF/WebP 互转与隐私 EXIF 信息一键抹除工具箱。",
+      "homepage": "https://superai.fan/plugins/squoosh-imgbox",
+      "repository": "https://github.com/superai-fan/superai-47-squoosh-imgbox",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-48",
+      "slug": "promptfoo-arena",
+      "name_en": "SuperAI PromptArena Studio",
+      "name_zh": "SuperAI 提示词武库",
+      "version": "1.0.0",
+      "category": "models-accounts",
+      "execution_mode": "hybrid",
+      "compat": [
+        "superai",
+        "mcp",
+        "skill_md",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "prompts",
+        "eval",
+        "benchmark",
+        "models",
+        "llm",
+        "提示词评测",
+        "多模型对比",
+        "回归测试"
+      ],
+      "summary_en": "Local prompt asset manager and side-by-side LLM evaluation arena with structured rubric scoring.",
+      "summary_zh": "本地提示词资产版本管理与多大模型盲测打分对比评测工作台。",
+      "homepage": "https://superai.fan/plugins/promptfoo-arena",
+      "repository": "https://github.com/superai-fan/superai-48-promptfoo-arena",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-49",
+      "slug": "deepwiki-repodoc",
+      "name_en": "SuperAI RepoWiki Studio",
+      "name_zh": "SuperAI 代码解构师",
+      "version": "1.0.0",
+      "category": "git-code-review",
+      "execution_mode": "hybrid",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "git",
+        "code-review",
+        "wiki",
+        "architecture",
+        "onboarding",
+        "代码文档",
+        "仓库分析",
+        "架构图谱"
+      ],
+      "summary_en": "Automated repository architecture wiki generator producing module call graphs and developer onboarding guides.",
+      "summary_zh": "代码仓库一键生成全景架构文档、模块调用关系图与团队上手指南的代码解构工具。",
+      "homepage": "https://superai.fan/plugins/deepwiki-repodoc",
+      "repository": "https://github.com/superai-fan/superai-49-deepwiki-repodoc",
+      "zero_trust_verified": true
+    },
+    {
+      "id": "superai-50",
+      "slug": "foliate-ebook",
+      "name_en": "SuperAI EbookCraft Studio",
+      "name_zh": "SuperAI 电子书工坊",
+      "version": "1.0.0",
+      "category": "docs-rendering",
+      "execution_mode": "local_bridge",
+      "compat": [
+        "superai",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "ebook",
+        "epub",
+        "reading",
+        "annotations",
+        "conversion",
+        "电子书",
+        "排版阅读",
+        "格式转换"
+      ],
+      "summary_en": "Clean EPUB, MOBI, TXT, and CBZ e-book reader, typography studio, and structured annotation exporter.",
+      "summary_zh": "支持 EPUB/TXT/MOBI/CBZ 电子书精排阅读、高亮批注与格式转换的离线工坊。",
+      "homepage": "https://superai.fan/plugins/foliate-ebook",
+      "repository": "https://github.com/superai-fan/superai-50-foliate-ebook",
       "zero_trust_verified": true
     },
     {
@@ -394,15 +1574,30 @@
       "name_en": "SuperAI Exam Studio",
       "name_zh": "SuperAI 智卷通",
       "version": "1.0.0",
-      "category": "study-exams",
+      "category": "docs-rendering",
       "execution_mode": "local_bridge",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "MIT",
-      "intent_tags": ["study", "exam", "test-paper", "ocr", "education", "组卷", "题库", "试卷整理", "刷题"],
+      "intent_tags": [
+        "study",
+        "exam",
+        "test-paper",
+        "ocr",
+        "education",
+        "组卷",
+        "题库",
+        "试卷整理",
+        "刷题"
+      ],
       "summary_en": "Intelligent exam paper extraction, mistake-book curation, and printable mock test assembly for teachers and learners.",
       "summary_zh": "智能试卷识别去手写、错题归集与一键组卷打印工作台，覆盖日常教学与高效刷题复盘。",
       "homepage": "https://superai.fan/plugins/superai-exam-studio",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-51-exam-studio"
     },
     {
       "id": "superai-52",
@@ -410,15 +1605,31 @@
       "name_en": "SuperAI Civil Exam Studio",
       "name_zh": "SuperAI 公考上岸工坊",
       "version": "1.0.0",
-      "category": "study-exams",
+      "category": "skill-packs",
       "execution_mode": "hybrid",
-      "compat": ["superai", "mcp", "skill_md", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "skill_md",
+        "dsh"
+      ],
       "license": "MIT",
-      "intent_tags": ["study", "exam", "writing", "essay", "practice", "公考", "申论", "行测", "备考"],
+      "intent_tags": [
+        "study",
+        "exam",
+        "writing",
+        "essay",
+        "practice",
+        "公考",
+        "申论",
+        "行测",
+        "备考"
+      ],
       "summary_en": "Structured civil service exam preparation studio offering timed aptitude drills, essay rubric grading, and policy brief digests.",
       "summary_zh": "公考全科备考工作台，集成行测限时刷题、申论要点批改与时政素材结构化积累。",
       "homepage": "https://superai.fan/plugins/gongkao-studio",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-52-gongkao-studio"
     },
     {
       "id": "superai-53",
@@ -426,15 +1637,30 @@
       "name_en": "SuperAI Serial Novel Studio",
       "name_zh": "SuperAI 长篇网文工坊",
       "version": "1.0.0",
-      "category": "writing-office",
+      "category": "memory",
       "execution_mode": "hybrid",
-      "compat": ["superai", "mcp", "skill_md", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "skill_md",
+        "dsh"
+      ],
       "license": "MIT",
-      "intent_tags": ["writing", "novel", "storytelling", "outline", "character", "网文创作", "长篇小说", "写作"],
+      "intent_tags": [
+        "writing",
+        "novel",
+        "storytelling",
+        "outline",
+        "character",
+        "网文创作",
+        "长篇小说",
+        "写作"
+      ],
       "summary_en": "Long-form serial fiction workstation with world-bible continuity memory, chapter pacing outlines, and character arc tracking.",
       "summary_zh": "长篇连载小说创作工作台，内置设定集记忆防吃书、章节细纲推演与人物弧光追踪。",
       "homepage": "https://superai.fan/plugins/novel-serial-studio",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-53-novel-serial-studio"
     },
     {
       "id": "superai-54",
@@ -442,15 +1668,30 @@
       "name_en": "SuperAI Viral Style Distiller",
       "name_zh": "SuperAI 爆款文风提炼器",
       "version": "1.0.0",
-      "category": "ecommerce-growth",
+      "category": "skill-packs",
       "execution_mode": "skill_md",
-      "compat": ["superai", "mcp", "skill_md", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "skill_md",
+        "dsh"
+      ],
       "license": "MIT",
-      "intent_tags": ["writing", "marketing", "copywriting", "ecommerce", "matrix", "爆款文案", "文风迁移", "电商种草"],
+      "intent_tags": [
+        "writing",
+        "marketing",
+        "copywriting",
+        "ecommerce",
+        "matrix",
+        "爆款文案",
+        "文风迁移",
+        "电商种草"
+      ],
       "summary_en": "Distills rhetorical structure, hooks, and tone guidelines from reference copy into reusable SKILL.md style templates.",
       "summary_zh": "从参考范文中提炼开头钩子、节奏结构与语气规范，沉淀为可复用的 SKILL.md 爆款文风模板。",
       "homepage": "https://superai.fan/plugins/style-distiller",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-54-style-distiller"
     },
     {
       "id": "superai-55",
@@ -458,31 +1699,29 @@
       "name_en": "SuperAI Creator Matrix Console",
       "name_zh": "SuperAI 创作者矩阵中控台",
       "version": "1.0.0",
-      "category": "ecommerce-growth",
+      "category": "notifications-integrations",
       "execution_mode": "hybrid",
-      "compat": ["superai", "mcp", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
       "license": "MIT",
-      "intent_tags": ["matrix", "ecommerce", "social-media", "distribution", "analytics", "矩阵运营", "多平台分发", "电商增长"],
+      "intent_tags": [
+        "matrix",
+        "ecommerce",
+        "social-media",
+        "distribution",
+        "analytics",
+        "矩阵运营",
+        "多平台分发",
+        "电商增长"
+      ],
       "summary_en": "Multi-channel creator operations console for content scheduling, asset library organization, and cross-platform analytics.",
       "summary_zh": "创作者多平台矩阵内容排期、素材资产统一管理与增长数据复盘中控工作台。",
       "homepage": "https://superai.fan/plugins/superai-matrix-pro",
-      "zero_trust_verified": true
-    },
-    {
-      "id": "superai-56",
-      "slug": "campus-3d-tour",
-      "name_en": "SuperAI Campus 3D Tour",
-      "name_zh": "SuperAI 3D 校园记忆导览",
-      "version": "1.0.0",
-      "category": "audio-3d",
-      "execution_mode": "hybrid",
-      "compat": ["superai", "dsh"],
-      "license": "MIT",
-      "intent_tags": ["3d", "campus", "virtual-tour", "webgl", "spatial", "三维导览", "校园漫游", "空间展示"],
-      "summary_en": "Interactive WebGL 3D campus tour builder with landmark storytelling hotspots, photo memory pins, and guided camera paths.",
-      "summary_zh": "交互式 WebGL 三维校园漫游导览插件，支持地标故事热点、记忆相册锚点与自动运镜巡游。",
-      "homepage": "https://superai.fan/plugins/campus-3d-tour",
-      "zero_trust_verified": true
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-55-matrix-pro"
     },
     {
       "id": "superai-cut",
@@ -490,14 +1729,60 @@
       "name_en": "SuperAI-CUT Conversational Editor",
       "name_zh": "SuperAI-CUT 智能剪辑台",
       "version": "1.0.0",
-      "category": "video-media",
+      "category": "vision-multimodal",
       "execution_mode": "hybrid",
-      "compat": ["superai", "mcp", "skill_md", "dsh"],
+      "compat": [
+        "superai",
+        "mcp",
+        "skill_md",
+        "dsh"
+      ],
       "license": "Apache-2.0",
-      "intent_tags": ["video", "editing", "conversational", "storyline", "subtitle", "ecommerce", "智能剪辑", "口播粗剪", "视频制作"],
+      "intent_tags": [
+        "video",
+        "editing",
+        "conversational",
+        "storyline",
+        "subtitle",
+        "ecommerce",
+        "智能剪辑",
+        "口播粗剪",
+        "视频制作"
+      ],
       "summary_en": "Conversational AI video editor supporting natural-language rough cuts, filler-word removal, beat-synced BGM, and reusable editing skills.",
       "summary_zh": "对话式 AI 智能视频剪辑台，支持自然语言精剪、口播去气口、节拍配乐与剪辑工作流技能归档。",
       "homepage": "https://superai.fan/plugins/superai-cut",
+      "zero_trust_verified": true,
+      "repository": "https://github.com/superai-fan/superai-cut"
+    },
+    {
+      "id": "superai-matrix-global",
+      "slug": "superai-matrix-global",
+      "name_en": "SuperAI Matrix Global",
+      "name_zh": "SuperAI 全球多平台矩阵工坊",
+      "version": "1.0.0",
+      "category": "identity-comms",
+      "execution_mode": "hybrid",
+      "compat": [
+        "superai",
+        "mcp",
+        "dsh"
+      ],
+      "license": "MIT",
+      "intent_tags": [
+        "matrix",
+        "social-media",
+        "oauth",
+        "ecommerce",
+        "global",
+        "出海矩阵",
+        "官方API",
+        "多平台分发"
+      ],
+      "summary_en": "Official OAuth 2.0 multi-platform creator matrix with 1-to-8 AI format rewriting, multi-timezone scheduling, and AES-256-GCM vaults.",
+      "summary_zh": "基于十大海外平台官方 OAuth API 的出海内容矩阵工作台，支持 1 稿转 8 端改写与多时区排期。",
+      "homepage": "https://superai.fan/plugins/superai-matrix-global",
+      "repository": "https://github.com/superai-fan/superai-matrix-global",
       "zero_trust_verified": true
     }
   ]

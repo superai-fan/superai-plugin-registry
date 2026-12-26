@@ -2,9 +2,9 @@
 """Zero-dependency SuperAI Plugin Registry validator & intent-based router.
 
 Standard library only (Python 3.11+). Validates registry/registry.json against
-SuperAI Plugin Manifest v1 rules, permissive license allowlist, compliance
-policy, and zero-trust secret/path/IP leak detection. Also provides a CLI
-`--match <query>` demo for 2-step dynamic cloud tool routing.
+SuperAI Plugin Manifest v2 (23 Official Categories), permissive license allowlist,
+compliance policy (#28 hard exclusion), and zero-trust secret/path/IP leak detection.
+Also provides a CLI `--match <query>` demo for 2-step dynamic cloud tool routing.
 """
 
 from __future__ import annotations
@@ -20,14 +20,33 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_REGISTRY_PATH = REPO_ROOT / "registry" / "registry.json"
 DEFAULT_SCHEMA_PATH = REPO_ROOT / "schema" / "superai-plugin.schema.json"
 
-ALLOWED_CATEGORIES = frozenset({
-    "video-media",
-    "ecommerce-growth",
-    "writing-office",
-    "study-exams",
-    "audio-3d",
-    "developer-rpa",
-})
+OFFICIAL_CATEGORIES: tuple[dict[str, str], ...] = (
+    {"id": "security-permissions", "name_zh": "安全与权限", "name_en": "Security & Permissions"},
+    {"id": "plugin-marketplace", "name_zh": "插件市场与管理", "name_en": "Plugin Marketplace & Management"},
+    {"id": "tools-capabilities", "name_zh": "工具与能力", "name_en": "Tools & Capabilities"},
+    {"id": "workflow-automation", "name_zh": "工作流与自动化", "name_en": "Workflow & Automation"},
+    {"id": "sessions-messaging", "name_zh": "会话与消息", "name_en": "Sessions & Messaging"},
+    {"id": "memory", "name_zh": "记忆", "name_en": "Memory"},
+    {"id": "skill-packs", "name_zh": "技能包", "name_en": "Skill Packs"},
+    {"id": "dev-runtime", "name_zh": "开发与运行时", "name_en": "Development & Runtime"},
+    {"id": "browser-web", "name_zh": "浏览器与网页", "name_en": "Browser & Web"},
+    {"id": "models-accounts", "name_zh": "模型与账号接入", "name_en": "Models & Account Access"},
+    {"id": "identity-comms", "name_zh": "身份与通信", "name_en": "Identity & Communications"},
+    {"id": "vision-multimodal", "name_zh": "视觉与多模态", "name_en": "Vision & Multimodal"},
+    {"id": "notifications-integrations", "name_zh": "通知与集成", "name_en": "Notifications & Integrations"},
+    {"id": "docs-rendering", "name_zh": "文档与渲染", "name_en": "Docs & Rendering"},
+    {"id": "usage-billing", "name_zh": "用量与计费", "name_en": "Usage & Billing"},
+    {"id": "entertainment", "name_zh": "娱乐", "name_en": "Entertainment"},
+    {"id": "voice-audio", "name_zh": "语音与音频", "name_en": "Voice & Audio"},
+    {"id": "remote-mobile", "name_zh": "远程与移动端", "name_en": "Remote & Mobile"},
+    {"id": "themes-appearance", "name_zh": "主题与外观", "name_en": "Themes & Appearance"},
+    {"id": "agi-architecture", "name_zh": "AGI 架构探索", "name_en": "AGI Architecture Exploration"},
+    {"id": "git-code-review", "name_zh": "Git 与代码评审", "name_en": "Git & Code Review"},
+    {"id": "ui-enhancements", "name_zh": "UI 增强", "name_en": "UI Enhancements"},
+    {"id": "wsl-windows-interop", "name_zh": "WSL 与 Windows 互操作", "name_en": "WSL & Windows Interop"},
+)
+
+ALLOWED_CATEGORIES = frozenset(c["id"] for c in OFFICIAL_CATEGORIES)
 
 ALLOWED_EXECUTION_MODES = frozenset({
     "cloud_mcp",
@@ -57,6 +76,7 @@ REQUIRED_TOP_LEVEL_FIELDS = frozenset({
     "registry_name",
     "homepage",
     "updated_at",
+    "categories",
     "plugins",
 })
 
@@ -74,6 +94,7 @@ REQUIRED_PLUGIN_FIELDS = frozenset({
     "summary_en",
     "summary_zh",
     "homepage",
+    "repository",
     "zero_trust_verified",
 })
 
@@ -84,6 +105,7 @@ SEMVER_PATTERN = re.compile(
 )
 DATE_PATTERN = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 HTTPS_URL_PATTERN = re.compile(r"^https://[A-Za-z0-9.-]+(?:/[^\s]*)?$")
+GITHUB_REPO_PATTERN = re.compile(r"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 
 # Compliance & security blocklist (personal-only / excluded / malicious entries)
 FORBIDDEN_PLUGIN_IDS = frozenset({"superai-28"})
@@ -105,7 +127,7 @@ LEAK_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     (
         "api_key_or_token",
         re.compile(
-            r"(?:sk-[A-Za-z0-9_-]{16,}|AIza[0-9A-Za-z_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)"
+            r"(?:sk-[A-Za-z0-9_-]{16,}|AIza[0-9A-Za-z_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)"
         ),
     ),
     (
@@ -142,11 +164,14 @@ INTENT_SYNONYMS: dict[str, tuple[str, ...]] = {
     "writing": ("写作", "copywriting", "novel", "office", "爆文", "网文创作"),
     "学习": ("study", "exam", "tutor", "podcast", "公考", "组卷", "口语练习", "知识库"),
     "study": ("学习", "exam", "tutor", "education", "公考", "题库"),
-    "音频": ("audio", "tts", "music", "voice", "podcast", "配音", "配乐", "扒谱"),
-    "audio": ("音频", "tts", "music", "voice", "podcast", "midi"),
-    "3d": ("三维", "mesh", "modeling", "webgl", "三维建模", "三维导览"),
+    "音频": ("audio", "tts", "music", "voice", "podcast", "配音", "配乐", "扒谱", "降噪"),
+    "audio": ("音频", "tts", "music", "voice", "podcast", "midi", "denoise"),
+    "3d": ("三维", "mesh", "modeling", "webgl", "3dgs", "三维建模", "三维导览"),
     "办公": ("office", "ppt", "pdf", "meeting", "finance", "resume", "会议纪要", "记账"),
     "office": ("办公", "ppt", "pdf", "meeting", "finance", "resume"),
+    "记忆": ("memory", "rag", "flashcards", "fsrs", "knowledge-graph", "知识库", "闪卡"),
+    "工作流": ("workflow", "automation", "rpa", "xyflow", "流程编排", "自动化"),
+    "代码": ("code", "git", "dev", "api", "frontend", "deepwiki", "代码评审", "前端开发"),
 }
 
 
@@ -250,6 +275,10 @@ def validate_plugin_entry(entry: Any, index: int) -> list[str]:
     if not isinstance(homepage, str) or not HTTPS_URL_PATTERN.match(homepage):
         errors.append(f"{prefix}: homepage must be a valid public https:// URL (got {homepage!r})")
 
+    repository = entry.get("repository")
+    if not isinstance(repository, str) or not GITHUB_REPO_PATTERN.match(repository):
+        errors.append(f"{prefix}: repository must be a valid https://github.com/<owner>/<repo> URL (got {repository!r})")
+
     verified = entry.get("zero_trust_verified")
     if not isinstance(verified, bool):
         errors.append(f"{prefix}: zero_trust_verified must be a boolean")
@@ -279,8 +308,8 @@ def validate_registry_data(data: Any) -> list[str]:
     if extra:
         errors.append(f"registry root has unexpected fields: {', '.join(extra)}")
 
-    if data.get("schema_version") != "1.0":
-        errors.append(f"schema_version must be '1.0' (got {data.get('schema_version')!r})")
+    if data.get("schema_version") != "2.0":
+        errors.append(f"schema_version must be '2.0' (got {data.get('schema_version')!r})")
 
     homepage = data.get("homepage")
     if not isinstance(homepage, str) or not HTTPS_URL_PATTERN.match(homepage):
@@ -290,6 +319,14 @@ def validate_registry_data(data: Any) -> list[str]:
     if not isinstance(updated_at, str) or not DATE_PATTERN.match(updated_at):
         errors.append(f"updated_at must be YYYY-MM-DD (got {updated_at!r})")
 
+    categories = data.get("categories")
+    if not isinstance(categories, list) or len(categories) != 23:
+        errors.append(f"categories must declare all 23 official categories (got {len(categories) if isinstance(categories, list) else type(categories).__name__})")
+    else:
+        cat_ids = {c.get("id") for c in categories if isinstance(c, dict)}
+        if cat_ids != ALLOWED_CATEGORIES:
+            errors.append(f"categories set mismatch: missing={sorted(ALLOWED_CATEGORIES - cat_ids)}, extra={sorted(cat_ids - ALLOWED_CATEGORIES)}")
+
     plugins = data.get("plugins")
     if not isinstance(plugins, list) or len(plugins) == 0:
         errors.append("plugins must be a non-empty JSON array")
@@ -297,12 +334,14 @@ def validate_registry_data(data: Any) -> list[str]:
 
     seen_ids: set[str] = set()
     seen_slugs: set[str] = set()
+    seen_repos: set[str] = set()
 
     for idx, entry in enumerate(plugins):
         errors.extend(validate_plugin_entry(entry, idx))
         if isinstance(entry, dict):
             pid = entry.get("id")
             slug = entry.get("slug")
+            repo = entry.get("repository")
             if isinstance(pid, str):
                 if pid in seen_ids:
                     errors.append(f"plugins[{idx}]: duplicate plugin id '{pid}'")
@@ -311,6 +350,10 @@ def validate_registry_data(data: Any) -> list[str]:
                 if slug in seen_slugs:
                     errors.append(f"plugins[{idx}]: duplicate plugin slug '{slug}'")
                 seen_slugs.add(slug)
+            if isinstance(repo, str):
+                if repo in seen_repos:
+                    errors.append(f"plugins[{idx}]: duplicate repository URL '{repo}'")
+                seen_repos.add(repo)
 
     raw_text = json.dumps(data, ensure_ascii=False)
     errors.extend(scan_text_for_leaks(raw_text, context="registry_root"))
@@ -404,6 +447,7 @@ def match_plugins(data: dict[str, Any], query: str, top_k: int = 5) -> list[dict
                     "execution_mode": plugin["execution_mode"],
                     "compat": plugin["compat"],
                     "license": plugin["license"],
+                    "repository": plugin["repository"],
                     "score": round(score, 2),
                     "summary_zh": plugin["summary_zh"],
                     "summary_en": plugin["summary_en"],
@@ -482,15 +526,16 @@ def main(argv: list[str] | None = None) -> int:
                 print(
                     f"  {rank}. [{item['score']:>5.2f}] {item['id']} | {item['slug']} "
                     f"({item['name_zh']} / {item['name_en']}) "
-                    f"[{item['category']} | {item['execution_mode']} | {item['license']}]"
+                    f"[{item['category']} | {item['execution_mode']} | {item['license']}] -> {item['repository']}"
                 )
         return 0
 
     plugin_count = len(data["plugins"])
-    categories = sorted({p["category"] for p in data["plugins"]})
+    cat_count = len(data["categories"])
+    active_cats = sorted({p["category"] for p in data["plugins"]})
     print(
         f"VALIDATION PASSED: {plugin_count} zero-trust verified plugins across "
-        f"{len(categories)} categories ({', '.join(categories)})."
+        f"{cat_count} official categories ({len(active_cats)} active)."
     )
     return 0
 
