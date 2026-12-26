@@ -1,0 +1,36 @@
+name: Zero-Trust Registry Validation
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    name: Validate Plugin Registry & Run Pytest
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run zero-dependency registry validator
+        run: |
+          python scripts/validate_registry.py
+          python scripts/validate_registry.py --match 电商
+          python scripts/validate_registry.py --match video
+
+      - name: Install pytest
+        run: python -m pip install --upgrade pip pytest
+
+      - name: Run pytest test suite
+        run: pytest -v
