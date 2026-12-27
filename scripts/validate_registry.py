@@ -106,7 +106,7 @@ SEMVER_PATTERN = re.compile(
 DATE_PATTERN = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 HTTPS_URL_PATTERN = re.compile(r"^https://[A-Za-z0-9.-]+(?:/[^\s]*)?$")
 GITHUB_REPO_PATTERN = re.compile(
-    r"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/tree/main/[A-Za-z0-9_.-]+)?$"
+    r"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/tree/main/[A-Za-z0-9_./-]+)?$"
 )
 
 # Compliance & security blocklist (personal-only / excluded / malicious entries)

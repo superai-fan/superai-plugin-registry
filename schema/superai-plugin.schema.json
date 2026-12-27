@@ -158,7 +158,7 @@
       "type": "string",
       "format": "uri",
       "description": "Public GitHub repository or monorepo tree URL for this open-source plugin.",
-      "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/tree/main/[A-Za-z0-9_.-]+)?$"
+      "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/tree/main/[A-Za-z0-9_./-]+)?$"
     },
     "zero_trust_verified": {
       "type": "boolean",
