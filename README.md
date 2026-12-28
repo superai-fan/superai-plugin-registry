@@ -168,32 +168,32 @@ superai-plugin-registry/
 
 ## Live Registry Statistics / 实时注册表统计
 
-- **Total Verified Plugins**: **`696`** (`55` standalone workstations + `40` flagship curated plugins + `601` community hub plugins)
+- **Total Verified Plugins**: **`1314`** (`55` standalone workstations + `40` flagship curated plugins + `1219` community hub & native-core plugins)
 - **Official Categories Covered**: **`23 / 23` (100% Active)**
 - **Community Hub**: [`superai-fan/superai-community-plugins`](https://github.com/superai-fan/superai-community-plugins)
 
 | # | Category ID | 中文分类 | English Category | Verified Plugins |
 | :---: | :--- | :--- | :--- | :---: |
-| 01 | `security-permissions` | 安全与权限 | Security & Permissions | `26` |
-| 02 | `plugin-marketplace` | 插件市场与管理 | Plugin Marketplace & Management | `27` |
-| 03 | `tools-capabilities` | 工具与能力 | Tools & Capabilities | `30` |
-| 04 | `workflow-automation` | 工作流与自动化 | Workflow & Automation | `32` |
-| 05 | `sessions-messaging` | 会话与消息 | Sessions & Messaging | `28` |
-| 06 | `memory` | 记忆 | Memory | `32` |
-| 07 | `skill-packs` | 技能包 | Skill Packs | `30` |
-| 08 | `dev-runtime` | 开发与运行时 | Development & Runtime | `29` |
-| 09 | `browser-web` | 浏览器与网页 | Browser & Web | `28` |
-| 10 | `models-accounts` | 模型与账号接入 | Models & Account Access | `28` |
-| 11 | `identity-comms` | 身份与通信 | Identity & Communications | `30` |
-| 12 | `vision-multimodal` | 视觉与多模态 | Vision & Multimodal | `41` |
-| 13 | `notifications-integrations` | 通知与集成 | Notifications & Integrations | `27` |
-| 14 | `docs-rendering` | 文档与渲染 | Docs & Rendering | `41` |
-| 15 | `usage-billing` | 用量与计费 | Usage & Billing | `28` |
-| 16 | `entertainment` | 娱乐 | Entertainment | `27` |
-| 17 | `voice-audio` | 语音与音频 | Voice & Audio | `36` |
-| 18 | `remote-mobile` | 远程与移动端 | Remote & Mobile | `27` |
-| 19 | `themes-appearance` | 主题与外观 | Themes & Appearance | `28` |
-| 20 | `agi-architecture` | AGI 架构探索 | AGI Architecture Exploration | `34` |
-| 21 | `git-code-review` | Git 与代码评审 | Git & Code Review | `32` |
-| 22 | `ui-enhancements` | UI 增强 | UI Enhancements | `27` |
-| 23 | `wsl-windows-interop` | WSL 与 Windows 互操作 | WSL & Windows Interop | `28` |
+| 01 | `security-permissions` | 安全与权限 | Security & Permissions | `53` |
+| 02 | `plugin-marketplace` | 插件市场与管理 | Plugin Marketplace & Management | `53` |
+| 03 | `tools-capabilities` | 工具与能力 | Tools & Capabilities | `56` |
+| 04 | `workflow-automation` | 工作流与自动化 | Workflow & Automation | `59` |
+| 05 | `sessions-messaging` | 会话与消息 | Sessions & Messaging | `55` |
+| 06 | `memory` | 记忆 | Memory | `58` |
+| 07 | `skill-packs` | 技能包 | Skill Packs | `56` |
+| 08 | `dev-runtime` | 开发与运行时 | Development & Runtime | `56` |
+| 09 | `browser-web` | 浏览器与网页 | Browser & Web | `54` |
+| 10 | `models-accounts` | 模型与账号接入 | Models & Account Access | `54` |
+| 11 | `identity-comms` | 身份与通信 | Identity & Communications | `55` |
+| 12 | `vision-multimodal` | 视觉与多模态 | Vision & Multimodal | `67` |
+| 13 | `notifications-integrations` | 通知与集成 | Notifications & Integrations | `52` |
+| 14 | `docs-rendering` | 文档与渲染 | Docs & Rendering | `75` |
+| 15 | `usage-billing` | 用量与计费 | Usage & Billing | `53` |
+| 16 | `entertainment` | 娱乐 | Entertainment | `52` |
+| 17 | `voice-audio` | 语音与音频 | Voice & Audio | `63` |
+| 18 | `remote-mobile` | 远程与移动端 | Remote & Mobile | `52` |
+| 19 | `themes-appearance` | 主题与外观 | Themes & Appearance | `53` |
+| 20 | `agi-architecture` | AGI 架构探索 | AGI Architecture Exploration | `66` |
+| 21 | `git-code-review` | Git 与代码评审 | Git & Code Review | `67` |
+| 22 | `ui-enhancements` | UI 增强 | UI Enhancements | `52` |
+| 23 | `wsl-windows-interop` | WSL 与 Windows 互操作 | WSL & Windows Interop | `53` |
