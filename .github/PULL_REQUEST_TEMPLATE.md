@@ -2,7 +2,7 @@
 
 - **Plugin ID & Slug**: `superai-XX` / `your-plugin-slug`
 - **Bilingual Name**: English Name / 中文名称
-- **Category**: `video-media` | `ecommerce-growth` | `writing-office` | `study-exams` | `audio-3d` | `developer-rpa`
+- **Category (23 Official Categories)**: `security-permissions` | `plugin-marketplace` | `tools-capabilities` | `workflow-automation` | `sessions-messaging` | `memory` | `skill-packs` | `dev-runtime` | `browser-web` | `models-accounts` | `identity-comms` | `vision-multimodal` | `notifications-integrations` | `docs-rendering` | `usage-billing` | `entertainment` | `voice-audio` | `remote-mobile` | `themes-appearance` | `agi-architecture` | `git-code-review` | `ui-enhancements` | `wsl-windows-interop`
 - **Execution Mode**: `cloud_mcp` | `local_bridge` | `hybrid` | `skill_md`
 - **SPDX License**: `MIT` | `Apache-2.0` | `BSD-3-Clause` | `BSD-2-Clause` | `ISC` | `Unlicense`
 - **Public Homepage**: `https://...`

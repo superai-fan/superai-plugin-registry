@@ -43,13 +43,13 @@ def _sample_plugin(**overrides) -> dict:
     return base
 
 
-def test_official_registry_passes_with_23_categories_and_1314_live_plugins(valid_registry: dict) -> None:
+def test_official_registry_passes_with_23_categories_and_1916_live_plugins(valid_registry: dict) -> None:
     ok, errors, data = vr.validate_registry_file(vr.DEFAULT_REGISTRY_PATH)
     assert ok, f"Official registry failed validation: {errors}"
     assert errors == []
     assert data is not None
     assert len(data["categories"]) == 23
-    assert len(data["plugins"]) == 1314
+    assert len(data["plugins"]) == 1916
 
     ids = {p["id"] for p in data["plugins"]}
     assert "superai-28" not in ids
@@ -153,7 +153,7 @@ def test_cli_validation_and_match_json_output() -> None:
         check=False,
     )
     assert res_validate.returncode == 0, res_validate.stderr
-    assert "VALIDATION PASSED: 1314" in res_validate.stdout
+    assert "VALIDATION PASSED: 1916" in res_validate.stdout
 
     res_match = subprocess.run(
         [sys.executable, str(REPO_ROOT / "scripts" / "validate_registry.py"), "--match", "电商", "--json"],

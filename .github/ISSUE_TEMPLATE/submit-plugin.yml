@@ -29,14 +29,31 @@ body:
   - type: dropdown
     id: category
     attributes:
-      label: Primary Category / 插件分类
+      label: Primary Category / 官方分类 (23 Categories)
       options:
-        - video-media
-        - ecommerce-growth
-        - writing-office
-        - study-exams
-        - audio-3d
-        - developer-rpa
+        - security-permissions
+        - plugin-marketplace
+        - tools-capabilities
+        - workflow-automation
+        - sessions-messaging
+        - memory
+        - skill-packs
+        - dev-runtime
+        - browser-web
+        - models-accounts
+        - identity-comms
+        - vision-multimodal
+        - notifications-integrations
+        - docs-rendering
+        - usage-billing
+        - entertainment
+        - voice-audio
+        - remote-mobile
+        - themes-appearance
+        - agi-architecture
+        - git-code-review
+        - ui-enhancements
+        - wsl-windows-interop
     validations:
       required: true
 
